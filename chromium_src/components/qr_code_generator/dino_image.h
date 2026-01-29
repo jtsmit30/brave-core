@@ -9,60 +9,52 @@
 // Contains constants clients use to to render a lion on top of a QR image.
 namespace dino_image {
 
-// Width of the lion pixel data.
-static constexpr int kDinoWidth = 22;
-// Height of the lion pixel data.
-static constexpr int kDinoHeight = 24;
-// Height of the lion pixel data, top segment.
-static constexpr int kDinoHeadHeight = 1;
-// Height of the lion image data, body segment.
-static constexpr int kDinoBodyHeight = kDinoHeight - kDinoHeadHeight;
-// Width of the lion image data.
-static constexpr int kDinoWidthBytes = (kDinoWidth + 7) / 8;
+// Width of the arch_man pixel data.
+static constexpr int kDinoWidth = 32;
+// Height of the arch_man pixel data.
+static constexpr int kDinoHeight = 32;
 
-// Pixel data for the lion's head (original lion)
-static const unsigned char kDinoHeadRight[kDinoWidthBytes * kDinoHeadHeight] = {
-    // clang-format off
-  0b00000000, 0b11111100, 0b00000000,
-    // clang-format on
+static constexpr int kDinoWidthBytes = kDinoWidth / 8;
+
+
+//pixel data
+static const unsigned char kDinoImage[kDinoWidthBytes * kDinoHeight] = {
+  // clang-format off
+  0xFF,0xFF,0xFF,0xFF,
+  0xFF,0xFF,0xFF,0xFF,
+  0xFF,0xFF,0xFF,0xFF,
+  0xFF,0xFF,0xFF,0xFF,
+  0xFF,0xFF,0x7F,0xFF,
+  0xFF,0xFE,0x3F,0xFF,
+  0xFF,0xFE,0x3F,0xFF,
+  0xFF,0xFE,0x3F,0xFF,
+  0xFF,0xFE,0x1F,0xFF,
+  0xFF,0xFE,0x0F,0xFF,
+  0xFF,0xFF,0x0F,0xFF,
+  0xFF,0xFF,0x8F,0xFF,
+  0xFF,0xFF,0x07,0xFF,
+  0xFF,0xF0,0x03,0xFF,
+  0xFF,0xE0,0x03,0xFF,
+  0xFF,0xE0,0x03,0xFF,
+  0xFF,0xC0,0x01,0xFF,
+  0xFF,0x80,0x00,0xFF,
+  0xFF,0x81,0xC0,0xFF,
+  0xFF,0x83,0xE0,0xFF,
+  0xFF,0x07,0xF0,0x7F,
+  0xFE,0x0F,0xF8,0x3F,
+  0xFE,0x0F,0xF8,0x3F,
+  0xFE,0x0F,0xF8,0x7F,
+  0xFC,0x0F,0xF8,0x7F,
+  0xF8,0x0F,0xF8,0x7F,
+  0xF8,0x1F,0xFC,0x3F,
+  0xF8,0x7F,0xFF,0x07,
+  0xFF,0xFF,0xFF,0xE7,
+  0xFF,0xFF,0xFF,0xFF,
+  0xFF,0xFF,0xFF,0xFF,
+  0xFF,0xFF,0xFF,0xFF
+  // clang-format on
 };
 
-// Pixel data for the lion's head (original lion, maybe add sunglasses later?)
-static const unsigned char kDinoHeadLeft[kDinoWidthBytes * kDinoHeadHeight] = {
-    // clang-format off
-  0b00000000, 0b11111100, 0b00000000,
-    // clang-format on
-};
-
-// Pixel data for the lion's body.
-static const unsigned char kDinoBody[kDinoWidthBytes * kDinoBodyHeight] = {
-    // clang-format off
-  0b00000011, 0b11111111, 0b00000000,
-  0b00011111, 0b11111111, 0b11100000,
-  0b00111111, 0b11111111, 0b11110000,
-  0b01111000, 0b00000000, 0b01111000,
-  0b00110000, 0b00000000, 0b00110000,
-  0b01110011, 0b11001111, 0b00111000,
-  0b01100000, 0b11001100, 0b00011000,
-  0b01100000, 0b10000100, 0b00011000,
-  0b01110000, 0b00000000, 0b00111000,
-  0b00111000, 0b11001100, 0b01110000,
-  0b00111100, 0b01111000, 0b11110000,
-  0b00011100, 0b00110000, 0b11100000,
-  0b00011000, 0b00110000, 0b01100000,
-  0b00011100, 0b01111000, 0b11100000,
-  0b00011111, 0b10000111, 0b11100000,
-  0b00001111, 0b00000011, 0b11000000,
-  0b00001111, 0b10000111, 0b11000000,
-  0b00001111, 0b11001111, 0b11000000,
-  0b00000111, 0b11111111, 0b10000000,
-  0b00000011, 0b11111111, 0b00000000,
-  0b00000001, 0b11111110, 0b00000000,
-  0b00000000, 0b01111000, 0b00000000,
-  0b00000000, 0b00110000, 0b00000000,
-    // clang-format on
-};
-
-}  // namespace dino_image
+} //namespace dino_image
 
 #endif  // BRAVE_CHROMIUM_SRC_COMPONENTS_QR_CODE_GENERATOR_DINO_IMAGE_H_
